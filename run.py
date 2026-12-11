@@ -1,8 +1,7 @@
-from production_app.main import main,run_model
 from production_app.data import load_dataset
+from production_app.main import run_model
 
 if __name__ == "__main__":
-    #main()
-    features , target = load_dataset()
-    predictions = run_model (features)
-    
+    # main()
+    features, target = load_dataset()
+    predictions = run_model(features)

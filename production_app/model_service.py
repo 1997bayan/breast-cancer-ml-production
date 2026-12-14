@@ -36,4 +36,5 @@ def predict(model: Pipeline, X) -> list:
         predictions = model.predict(X)
     except ValueError as e:
         logger.error("Invalid input features %s", e)
+        raise
     return predictions.tolist()  # Convert numpy array to list for JSON serialization

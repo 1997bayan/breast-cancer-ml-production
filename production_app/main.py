@@ -69,11 +69,20 @@ def run_model(features: pd.DataFrame) -> list:
     configuration = load_config()
     configure_logging(configuration.logging_level)
 
-    model = load_model(configuration.model_path)
-    logger.info(f"Model loaded from {configuration.model_path}.")
+    try:
+        model = load_model(configuration.model_path)
+    except FileNotFoundError:
+        print("Model not found. Please train the model first.")
+        return []
 
     # Make predictions on the test set
-    predictions = predict(model, features)
+    try:
+        predictions = predict(model, features)
+
+    except ValueError as e:
+        print(f"Predication failes{e}")
+        return []
     logger.info(f"Sample predictions: {predictions[:5]}")
     logger.info("Predictions made on the test set.")
+
     return predictions

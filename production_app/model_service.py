@@ -38,3 +38,20 @@ def predict(model: Pipeline, X) -> list:
         logger.error("Invalid input features %s", e)
         raise
     return predictions.tolist()  # Convert numpy array to list for JSON serialization
+
+
+# def predict_Single (model: Pipeline, X) -> dict:
+#     """Make predictions using the fitted model/pipeline."""
+#     try:
+#         predictions = model.predict(X)
+#         predicted_class =int(predictions[0])
+#         labels =  {0: "malignant", 1: "benign"}
+
+#         return {
+#             "predicted_class": predicted_class,
+#             "class_label": labels[predicted_class]
+#         }
+
+#     except ValueError as e:
+#         logger.error("Invalid input features %s", e)
+#         raise

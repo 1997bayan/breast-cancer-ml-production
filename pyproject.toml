@@ -1,15 +1,19 @@
 [project]
 name = "task-1"
 version = "0.1.0"
-description = "Add your description here"
+description = "Production ML pipeline for breast cancer classification with FastAPI and Pydantic validation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "dotenv>=0.9.9",
+    "fastapi>=0.168.0",
     "ipykernel>=7.4.0",
+    "joblib>=1.6.0",
     "matplotlib>=3.11.2",
     "pandas>=3.1.2",
+    "pydantic>=2.14.4",
     "scikit-learn>=1.9.1",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
